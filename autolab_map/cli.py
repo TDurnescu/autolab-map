@@ -1,6 +1,15 @@
 from slugify import slugify
 from sqlalchemy import select
 from .config import settings
+from .db import SessionLocal, engine            # ✅ engine comes from db.py
+from .models import Base, Entity, Source        # ✅ models only defines ORM models
+from .discovery.search import seed_candidates
+from .crawl.fetch import fetch_clean
+from .extract.extractor import extract_simple
+from .enrich.openalex import org_by_domain, works_by_institution
+from urllib.parse import urlsplitfrom slugify import slugify
+from sqlalchemy import select
+from .config import settings
 from .db import SessionLocal
 from .models import Base, engine, Entity, Source
 from .discovery.search import seed_candidates
